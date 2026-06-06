@@ -1,0 +1,26 @@
+name: DFTLint
+description: Analyze a Yosys JSON netlist for structural DFT problems
+inputs:
+  design:
+    description: Path to the Yosys JSON design
+    required: true
+  config:
+    description: Path to the DFTLint TOML configuration
+    required: true
+  output:
+    description: SARIF output path
+    required: false
+    default: dftlint.sarif
+runs:
+  using: composite
+  steps:
+    - name: Install DFTLint
+      shell: bash
+      run: python -m pip install "${{ github.action_path }}"
+    - name: Analyze design
+      shell: bash
+      run: >-
+        dftlint analyze "${{ inputs.design }}"
+        --config "${{ inputs.config }}"
+        --format sarif
+        --output "${{ inputs.output }}"

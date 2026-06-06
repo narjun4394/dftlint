@@ -1,0 +1,17 @@
+name: Rule or feature request
+description: Propose a new DFT check or integration
+title: "feature: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    attributes:
+      label: DFT problem
+      description: What real design problem should DFTLint catch or explain?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected finding
+      description: Show the message and next action that would help an engineer.
+    validations:
+      required: true

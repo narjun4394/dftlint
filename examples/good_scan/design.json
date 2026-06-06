@@ -1,0 +1,64 @@
+{
+  "creator": "DFTLint example",
+  "modules": {
+    "good_scan": {
+      "ports": {
+        "test_clk": {"direction": "input", "bits": [2]},
+        "test_reset_n": {"direction": "input", "bits": [3]},
+        "scan_enable": {"direction": "input", "bits": [4]},
+        "scan_in": {"direction": "input", "bits": [5]},
+        "data_in": {"direction": "input", "bits": [6]},
+        "scan_out": {"direction": "output", "bits": [8]}
+      },
+      "cells": {
+        "scan_ff_0": {
+          "type": "SCAN_DFF",
+          "port_directions": {
+            "CK": "input",
+            "RN": "input",
+            "SE": "input",
+            "SI": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CK": [2],
+            "RN": [3],
+            "SE": [4],
+            "SI": [5],
+            "D": [6],
+            "Q": [7]
+          }
+        },
+        "scan_ff_1": {
+          "type": "SCAN_DFF",
+          "port_directions": {
+            "CK": "input",
+            "RN": "input",
+            "SE": "input",
+            "SI": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CK": [2],
+            "RN": [3],
+            "SE": [4],
+            "SI": [7],
+            "D": [7],
+            "Q": [8]
+          }
+        }
+      },
+      "netnames": {
+        "test_clk": {"bits": [2]},
+        "test_reset_n": {"bits": [3]},
+        "scan_enable": {"bits": [4]},
+        "scan_in": {"bits": [5]},
+        "data_in": {"bits": [6]},
+        "chain_link_0": {"bits": [7]},
+        "scan_out": {"bits": [8]}
+      }
+    }
+  }
+}

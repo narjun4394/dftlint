@@ -1,0 +1,21 @@
+name: Bug report
+description: Report an incorrect result or tool failure
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Include the rule ID and the smallest design that reproduces it.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: DFTLint version
+    validations:
+      required: true

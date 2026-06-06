@@ -1,0 +1,54 @@
+{
+  "creator": "DFTLint example",
+  "modules": {
+    "broken_scan": {
+      "ports": {
+        "clk": {"direction": "input", "bits": [2]},
+        "reset_n": {"direction": "input", "bits": [3]},
+        "data_in": {"direction": "input", "bits": [4]},
+        "data_out": {"direction": "output", "bits": [7]}
+      },
+      "cells": {
+        "functional_ff": {
+          "type": "$_DFF_P_",
+          "port_directions": {
+            "C": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "C": [2],
+            "D": [4],
+            "Q": [5]
+          }
+        },
+        "broken_scan_ff": {
+          "type": "SCAN_DFF",
+          "port_directions": {
+            "CK": "input",
+            "RN": "input",
+            "SE": "input",
+            "SI": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CK": [2],
+            "RN": [3],
+            "SE": ["0"],
+            "SI": ["0"],
+            "D": [5],
+            "Q": [7]
+          }
+        }
+      },
+      "netnames": {
+        "clk": {"bits": [2]},
+        "reset_n": {"bits": [3]},
+        "data_in": {"bits": [4]},
+        "functional_q": {"bits": [5]},
+        "data_out": {"bits": [7]}
+      }
+    }
+  }
+}

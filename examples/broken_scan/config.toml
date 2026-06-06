@@ -1,0 +1,11 @@
+[design]
+top = "broken_scan"
+
+[test]
+controllable_clocks = ["test_clk"]
+controllable_resets = ["test_reset_n"]
+scan_enable_ports = ["scan_enable"]
+scan_in_ports = ["scan_in"]
+scan_out_ports = ["scan_out"]
+require_scan_ports = true
+require_all_scan = true
