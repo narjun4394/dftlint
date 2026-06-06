@@ -14,8 +14,8 @@ jobs:
         python-version: ["3.11", "3.12", "3.13"]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install -e .
@@ -23,7 +23,7 @@ jobs:
       - run: python -m compileall -q src tests
       - run: dftlint analyze examples/good_scan/design.json --config examples/good_scan/config.toml
       - run: dftlint analyze examples/broken_scan/design.json --config examples/broken_scan/config.toml --format sarif --output broken-scan.sarif --fail-on none
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: broken-scan-sarif-py${{ matrix.python-version }}
           path: broken-scan.sarif

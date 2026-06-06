@@ -112,7 +112,7 @@ permissions:
   security-events: write
 
 steps:
-  - uses: actions/checkout@v4
+  - uses: actions/checkout@v6
   - uses: YosysHQ/setup-oss-cad-suite@v3
   - run: yosys -p "read_verilog rtl/top.v; hierarchy -top top; proc; write_json top.json"
   - uses: narjun4394/dftlint@main
